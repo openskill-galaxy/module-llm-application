@@ -1,48 +1,78 @@
 [
   {
     "id": "mod-llm-application-c-1",
-    "title": "提示词工程与 LLM 基础",
+    "title": "提示词工程与结构化输出",
     "slug": "course-1",
-    "summary": "学习提示词设计原则、Few-shot 技巧以及思维链 (CoT) 激发方法。",
+    "summary": "系统掌握 System Prompt 分层设计、Few-shot 示例构造、思维链（CoT）推理激发与 JSON Schema 强约束结构化输出。",
     "order": 1,
     "difficulty": "easy",
-    "estimatedHours": 95,
+    "estimatedHours": 8,
     "lessons": [
       "mod-llm-application-l-1",
       "mod-llm-application-l-2"
     ],
     "tags": [
-      "大模型",
-      "LLM",
       "Prompt工程",
-      "RAG",
-      "Embedding",
-      "Agent",
-      "AI应用",
-      "向量数据库"
+      "结构化输出",
+      "CoT",
+      "LLM"
     ]
   },
   {
     "id": "mod-llm-application-c-2",
-    "title": "检索增强生成 (RAG) 体系架构",
+    "title": "检索增强生成（RAG）工程架构",
     "slug": "course-2",
-    "summary": "深入探索向量嵌入、相似度检索以及大模型上下文融合召回技术。",
+    "summary": "深入文档语义切分、Embedding 向量化、BM25+向量混合检索、HNSW 近似最近邻索引与 Cross-Encoder 重排。",
     "order": 2,
-    "difficulty": "easy",
-    "estimatedHours": 95,
+    "difficulty": "medium",
+    "estimatedHours": 12,
     "lessons": [
       "mod-llm-application-l-3",
       "mod-llm-application-l-4"
     ],
     "tags": [
-      "大模型",
-      "LLM",
-      "Prompt工程",
       "RAG",
       "Embedding",
+      "向量数据库",
+      "Rerank"
+    ]
+  },
+  {
+    "id": "mod-llm-application-c-3",
+    "title": "AI Agent、工具调用与记忆系统",
+    "slug": "course-3",
+    "summary": "掌握 Function Calling 工具声明、ReAct 规划-执行循环、短期/长期记忆管理与 Prompt 注入安全护栏。",
+    "order": 3,
+    "difficulty": "medium",
+    "estimatedHours": 12,
+    "lessons": [
+      "mod-llm-application-l-5",
+      "mod-llm-application-l-6"
+    ],
+    "tags": [
       "Agent",
-      "AI应用",
-      "向量数据库"
+      "Function Calling",
+      "MCP",
+      "安全护栏"
+    ]
+  },
+  {
+    "id": "mod-llm-application-c-4",
+    "title": "大模型评测、成本与生产级调优",
+    "slug": "course-4",
+    "summary": "构建黄金测试集与 LLM-as-a-Judge 自动化评测流水线，掌握流式输出、Prompt Caching、模型路由与延迟成本平衡。",
+    "order": 4,
+    "difficulty": "hard",
+    "estimatedHours": 10,
+    "lessons": [
+      "mod-llm-application-l-7",
+      "mod-llm-application-l-8"
+    ],
+    "tags": [
+      "评测",
+      "Prompt Caching",
+      "成本优化",
+      "生产上线"
     ]
   }
 ]

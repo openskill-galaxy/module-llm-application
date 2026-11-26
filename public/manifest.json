@@ -1,6 +1,7 @@
 {
-  "short_name": "OpenSkill Module",
-  "name": "OpenSkill Galaxy — 学习自测模块",
+  "short_name": "大模型应用开发",
+  "name": "OpenSkill Galaxy — 大模型应用开发",
+  "description": "面向AI产品经理前端后端和全栈开发者的LLM基础Prompt工程结构化输出RAGEmbedding向量数据库Agent工具调用评测安全成本与AI应用项目实战。",
   "icons": [
     {
       "src": "favicon.svg",
@@ -8,9 +9,10 @@
       "sizes": "any"
     }
   ],
-  "start_url": ".",
-  "background_color": "#fbfbfd",
-  "theme_color": "#4f46e5",
+  "start_url": "/module-llm-application/",
+  "scope": "/module-llm-application/",
+  "background_color": "#f4f5fa",
+  "theme_color": "#3039c9",
   "display": "standalone",
   "orientation": "portrait"
 }

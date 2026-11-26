@@ -2,58 +2,100 @@
   {
     "id": "mod-llm-application-route-1",
     "slug": "professional-path",
-    "title": "大模型应用开发 专业级成长路线",
-    "summary": "带您由浅入深、由原理到实战系统通关 大模型应用开发 核心要点。",
+    "title": "大模型应用工程师全栈成长路线",
+    "summary": "从 Prompt 分层约束、RAG 混合检索与重排，到 ReAct Agent、评测与生产级成本延迟调优的完整实战路线。",
     "steps": [
       {
         "order": 1,
-        "title": "系统级 Prompt 设计准则",
-        "description": "学习课时: 探索如何为 AI 设定精准的 System Role 与约束规则。",
+        "title": "系统级 Prompt 分层设计与约束准则",
+        "description": "建立 5 层 Prompt 规范与防注入隔离边界。",
         "courseId": "mod-llm-application-c-1",
         "lessonId": "mod-llm-application-l-1"
       },
       {
         "order": 2,
-        "title": "思维链 (Chain of Thought) 实践",
-        "description": "学习课时: 引导大语言模型逐步思考，显著提升逻辑与计算题表现。",
+        "title": "思维链（CoT）与 JSON Schema 结构化输出",
+        "description": "用 Pydantic 强约束让模型输出 100% 可解析的业务数据。",
         "courseId": "mod-llm-application-c-1",
         "lessonId": "mod-llm-application-l-2"
       },
       {
         "order": 3,
-        "title": "文本向量化与嵌入技术",
-        "description": "学习课时: 学习使用 Embedding 模型将文本片段转为多维稠密向量。",
+        "title": "文档切分、Embedding 向量化与混合检索",
+        "description": "掌握语义切分与向量 + BM25 的 RRF 融合召回。",
         "courseId": "mod-llm-application-c-2",
         "lessonId": "mod-llm-application-l-3"
       },
       {
         "order": 4,
-        "title": "向量数据库索引与近似检索",
-        "description": "学习课时: 了解 Milvus, Pinecone 等向量库 of HNSW 索引与 Cosine 检索实现。",
+        "title": "向量索引 HNSW、重排 Rerank 与忠实度控制",
+        "description": "构建粗排+精排两阶段检索，并用引用编号抑制幻觉。",
         "courseId": "mod-llm-application-c-2",
         "lessonId": "mod-llm-application-l-4"
+      },
+      {
+        "order": 5,
+        "title": "Function Calling 与 ReAct 工具调用循环",
+        "description": "实现带步数熔断与报错自愈的 Agent 执行引擎。",
+        "courseId": "mod-llm-application-c-3",
+        "lessonId": "mod-llm-application-l-5"
+      },
+      {
+        "order": 6,
+        "title": "多轮记忆管理、MCP 工具协议与安全护栏",
+        "description": "设计分层记忆架构、MCP 标准化接入与间接注入防护。",
+        "courseId": "mod-llm-application-c-3",
+        "lessonId": "mod-llm-application-l-6"
+      },
+      {
+        "order": 7,
+        "title": "黄金测试集与 LLM-as-a-Judge 自动化评测",
+        "description": "搭建离线回归评测与裁判打分流水线。",
+        "courseId": "mod-llm-application-c-4",
+        "lessonId": "mod-llm-application-l-7"
+      },
+      {
+        "order": 8,
+        "title": "流式输出、Prompt Caching 与延迟成本调优",
+        "description": "优化首字延迟 TTFT 与前缀缓存，实现高性价比上线。",
+        "courseId": "mod-llm-application-c-4",
+        "lessonId": "mod-llm-application-l-8"
       }
     ]
   },
   {
     "id": "mod-llm-application-route-2",
     "slug": "quick-start-path",
-    "title": "大模型应用开发 快速通关极速路线",
-    "summary": "专为快速开发或面试突击设计的速成学习路径。",
+    "title": "企业知识库问答（RAG）速成路线",
+    "summary": "聚焦从 0 到 1 上线高忠实度 RAG 问答系统所需的核心 4 节课，适合项目落地与面试突击。",
     "steps": [
       {
         "order": 1,
-        "title": "系统级 Prompt 设计准则",
-        "description": "学习课时: 探索如何为 AI 设定精准的 System Role 与约束规则。",
+        "title": "系统级 Prompt 分层设计与约束准则",
+        "description": "锁定拒答边界与定界符隔离，避免模型胡编。",
         "courseId": "mod-llm-application-c-1",
         "lessonId": "mod-llm-application-l-1"
       },
       {
-        "order": 3,
-        "title": "文本向量化与嵌入技术",
-        "description": "学习课时: 学习使用 Embedding 模型将文本片段转为多维稠密向量。",
+        "order": 2,
+        "title": "文档切分、Embedding 向量化与混合检索",
+        "description": "解决切分碎裂与专业词搜不到的问题。",
         "courseId": "mod-llm-application-c-2",
         "lessonId": "mod-llm-application-l-3"
+      },
+      {
+        "order": 3,
+        "title": "向量索引 HNSW、重排 Rerank 与忠实度控制",
+        "description": "加入 Rerank 与溯源引用，显著提升回答准确率。",
+        "courseId": "mod-llm-application-c-2",
+        "lessonId": "mod-llm-application-l-4"
+      },
+      {
+        "order": 4,
+        "title": "黄金测试集与 LLM-as-a-Judge 自动化评测",
+        "description": "用量化指标验证每次 RAG 改动是否真提升。",
+        "courseId": "mod-llm-application-c-4",
+        "lessonId": "mod-llm-application-l-7"
       }
     ]
   }

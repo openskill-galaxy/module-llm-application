@@ -32,7 +32,9 @@
     ],
     "difficulty": "easy",
     "chapter": "mod-llm-application-c-1",
-    "knowledge_points": [],
+    "knowledge_points": [
+      "lm-kp-0002"
+    ],
     "estimated_time": 3
   },
   {
@@ -140,7 +142,9 @@
     ],
     "difficulty": "easy",
     "chapter": "mod-llm-application-c-2",
-    "knowledge_points": [],
+    "knowledge_points": [
+      "lm-kp-0009"
+    ],
     "estimated_time": 2
   },
   {
@@ -176,7 +180,9 @@
     ],
     "difficulty": "easy",
     "chapter": "mod-llm-application-c-1",
-    "knowledge_points": [],
+    "knowledge_points": [
+      "lm-kp-0008"
+    ],
     "estimated_time": 3
   },
   {
@@ -212,7 +218,10 @@
     ],
     "difficulty": "easy",
     "chapter": "mod-llm-application-c-2",
-    "knowledge_points": [],
+    "knowledge_points": [
+      "lm-kp-0012",
+      "lm-kp-0013"
+    ],
     "estimated_time": 3
   },
   {
@@ -284,7 +293,9 @@
     ],
     "difficulty": "medium",
     "chapter": "mod-llm-application-c-2",
-    "knowledge_points": [],
+    "knowledge_points": [
+      "lm-kp-0008"
+    ],
     "estimated_time": 4
   },
   {
@@ -356,7 +367,9 @@
     ],
     "difficulty": "medium",
     "chapter": "mod-llm-application-c-2",
-    "knowledge_points": [],
+    "knowledge_points": [
+      "lm-kp-0011"
+    ],
     "estimated_time": 4
   },
   {
@@ -392,7 +405,9 @@
     ],
     "difficulty": "medium",
     "chapter": "mod-llm-application-c-1",
-    "knowledge_points": [],
+    "knowledge_points": [
+      "lm-kp-0008"
+    ],
     "estimated_time": 4
   },
   {
@@ -464,7 +479,9 @@
     ],
     "difficulty": "hard",
     "chapter": "mod-llm-application-c-1",
-    "knowledge_points": [],
+    "knowledge_points": [
+      "lm-kp-0008"
+    ],
     "estimated_time": 4
   },
   {
@@ -538,7 +555,9 @@
     ],
     "difficulty": "easy",
     "chapter": "mod-llm-application-c-1",
-    "knowledge_points": [],
+    "knowledge_points": [
+      "lm-kp-0009"
+    ],
     "estimated_time": 3
   },
   {
@@ -575,7 +594,9 @@
     ],
     "difficulty": "medium",
     "chapter": "mod-llm-application-c-2",
-    "knowledge_points": [],
+    "knowledge_points": [
+      "lm-kp-0010"
+    ],
     "estimated_time": 3
   },
   {
@@ -651,7 +672,10 @@
     ],
     "difficulty": "medium",
     "chapter": "mod-llm-application-c-2",
-    "knowledge_points": [],
+    "knowledge_points": [
+      "lm-kp-0012",
+      "lm-kp-0011"
+    ],
     "estimated_time": 4
   },
   {
@@ -689,7 +713,9 @@
     ],
     "difficulty": "medium",
     "chapter": "mod-llm-application-c-2",
-    "knowledge_points": [],
+    "knowledge_points": [
+      "lm-kp-0009"
+    ],
     "estimated_time": 2
   },
   {
@@ -708,7 +734,9 @@
     ],
     "difficulty": "easy",
     "chapter": "mod-llm-application-c-1",
-    "knowledge_points": [],
+    "knowledge_points": [
+      "lm-kp-0008"
+    ],
     "estimated_time": 2
   },
   {
@@ -765,7 +793,164 @@
     ],
     "difficulty": "easy",
     "chapter": "mod-llm-application-c-2",
-    "knowledge_points": [],
+    "knowledge_points": [
+      "lm-kp-0010"
+    ],
     "estimated_time": 1
+  },
+  {
+    "id": "mod-llm-application-q-25",
+    "slug": "match-parallel-tool-results",
+    "type": "single",
+    "stem": "助手同一轮发出两个查物流的工具调用，调用 ID 分别是 t1（甲订单）和 t2（乙订单）。乙先返回“已签收”，甲随后返回“运输中”。宿主按什么方式送回结果，才能使下一轮回答对应到正确订单？",
+    "options": [
+      {
+        "key": "A",
+        "text": "按返回先后把“已签收”配给 t1，再把“运输中”配给 t2"
+      },
+      {
+        "key": "B",
+        "text": "把两条状态拼成一条无调用 ID 的用户消息后继续"
+      },
+      {
+        "key": "C",
+        "text": "只提交最后完成的 t1 结果，让模型补全另一条状态"
+      },
+      {
+        "key": "D",
+        "text": "将“已签收”作为 t2 的工具结果，将“运输中”作为 t1 的结果"
+      }
+    ],
+    "answer": [
+      "D"
+    ],
+    "explanation": "工具结果属于发起它的那次调用。并发完成顺序可能与发起顺序相反，宿主应在每条工具消息上带回原始 tool_call_id，再让模型生成答复。只保留自然语言顺序或省略一次结果都丢失了可靠的关联。",
+    "tags": [
+      "tool",
+      "calling"
+    ],
+    "difficulty": "medium",
+    "chapter": "mod-llm-application-c-3",
+    "knowledge_points": [
+      "lm-kp-0012",
+      "lm-kp-0013"
+    ],
+    "estimated_time": 3
+  },
+  {
+    "id": "mod-llm-application-q-26",
+    "slug": "context-report-handle",
+    "type": "single",
+    "stem": "助手取回一份 4 万 token 的库存明细，超过下一轮可用的 8 千 token。用户先要总数，随后可能追问任意仓库的原始行。已有可按仓库读取明细的工具。哪种处理能同时保住上下文空间和逐行复查能力？",
+    "options": [
+      {
+        "key": "A",
+        "text": "保存完整明细，将总数和可回查的记录 ID 放入上下文"
+      },
+      {
+        "key": "B",
+        "text": "保留明细前 8 千 token，在回答时截去后面的仓库"
+      },
+      {
+        "key": "C",
+        "text": "只存总数和每仓摘要，结束本轮即删除原始明细"
+      },
+      {
+        "key": "D",
+        "text": "把这次查询的完整明细固定写入每轮系统提示"
+      }
+    ],
+    "answer": [
+      "A"
+    ],
+    "explanation": "将完整结果保存在工具可读的存储中，当前轮只传总数和记录标识。追问某仓库时，按标识筛出相关行再送入上下文。截断会遗漏仓库，删除原件后无法逐行复核，反复附上全部明细则仍超过窗口。",
+    "tags": [
+      "memory",
+      "context"
+    ],
+    "difficulty": "medium",
+    "chapter": "mod-llm-application-c-3",
+    "knowledge_points": [
+      "lm-kp-0003",
+      "lm-kp-0012"
+    ],
+    "estimated_time": 3
+  },
+  {
+    "id": "mod-llm-application-q-27",
+    "slug": "judge-position-crossover",
+    "type": "single",
+    "stem": "评测客服答复 A 和 B 时，同一裁判、量表和样本下，A 放在首位就选 A，B 放在首位就选 B。两次比较只有展示顺序不同，而且这是上线前的关键样本。该怎样记录它并作出可靠判断？",
+    "options": [
+      {
+        "key": "A",
+        "text": "记作 A 获胜，后续所有样本都固定先展示 A"
+      },
+      {
+        "key": "B",
+        "text": "记作 B 获胜，采用展示顺序最接近上线的轮次"
+      },
+      {
+        "key": "C",
+        "text": "记为换位结果冲突，匿名交给人工按原量表复核"
+      },
+      {
+        "key": "D",
+        "text": "记为两个答案等质，用较长答复充当该题标杆"
+      }
+    ],
+    "answer": [
+      "C"
+    ],
+    "explanation": "交换顺序就翻转偏好，说明这两次判定不能支持任何一方胜出，也不能据此证明等质。保留成对记录、隐藏版本身份，按同一量表复核内容和证据，可把位置偏差与答案本身的差异分开。",
+    "tags": [
+      "evaluation"
+    ],
+    "difficulty": "medium",
+    "chapter": "mod-llm-application-c-4",
+    "knowledge_points": [
+      "lm-kp-0015"
+    ],
+    "estimated_time": 3
+  },
+  {
+    "id": "mod-llm-application-q-28",
+    "slug": "shared-prefix-cache",
+    "type": "single",
+    "stem": "客服模型服务仅复用从第一个 token 起连续相同的输入前缀，且计费日志显示没有缓存命中。每次请求依次拼接唯一工单号、同一份 3,000 token 规则、不同的用户问题。规则长度已满足缓存门槛。哪种调整能让不同工单复用整份规则？",
+    "options": [
+      {
+        "key": "A",
+        "text": "保留原顺序，改用流式传输逐段输出结果"
+      },
+      {
+        "key": "B",
+        "text": "把固定规则放在最前，随后放工单号和用户问题"
+      },
+      {
+        "key": "C",
+        "text": "把用户问题移到最前，再拼接固定规则和工单号"
+      },
+      {
+        "key": "D",
+        "text": "保留原顺序，降低温度并缩短回答长度上限"
+      }
+    ],
+    "answer": [
+      "B"
+    ],
+    "explanation": "共同前缀从第一处不同的 token 截止。工单号放在前面会在规则出现之前中断匹配。把完全相同的规则前置，就能跨工单复用这段输入；流式返回、采样温度和输出上限都不会改变输入前缀。",
+    "tags": [
+      "prompt",
+      "cost",
+      "token"
+    ],
+    "difficulty": "medium",
+    "chapter": "mod-llm-application-c-4",
+    "knowledge_points": [
+      "lm-kp-0004",
+      "lm-kp-0002"
+    ],
+    "estimated_time": 3
   }
 ]

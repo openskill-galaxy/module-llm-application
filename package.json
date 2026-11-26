@@ -2,7 +2,7 @@
   "name": "openskill-module-llm-application",
   "version": "1.0.0",
   "private": true,
-  "description": "OpenSkill Galaxy reusable static learning module template.",
+  "description": "面向AI产品经理和全栈开发者",
   "type": "module",
   "scripts": {
     "dev": "vite",
